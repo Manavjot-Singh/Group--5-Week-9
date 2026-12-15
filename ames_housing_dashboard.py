@@ -1,4 +1,5 @@
 # /// script
+# requires-python = ">=3.15"
 # dependencies = [
 #     "altair==6.4.0",
 #     "marimo>=0.26.1",
@@ -53,8 +54,8 @@ def _(mo, pd):
     housing_url = str(mo.notebook_location() / "public" / "housing.csv")
     names_url = str(mo.notebook_location() / "public" / "column_names.csv")
 
-    house_raw = pd.read_csv(housing_url)
-    column_names = pd.read_csv(names_url)
+    house_raw = pd.read_csv(housing_url, compression=None)
+    column_names = pd.read_csv(names_url, compression=None)
 
     rename_columns = dict(zip(column_names["original"], column_names["new"]))
     house_raw = house_raw.rename(columns=rename_columns)
